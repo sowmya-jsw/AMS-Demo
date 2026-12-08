@@ -13,31 +13,30 @@
 <body>
 
     <div id="loginPage" class="login-page sr-login">
-        <img class="sr-logo" src="jsw-motors-logo.png" alt="JSW Motors">
+        <header class="sr-top">
+            <img class="sr-logo" src="jsw-logo-new.png" alt="JSW Motors">
+            <span>JMGQS QUALITY SYSTEMS</span>
+        </header>
 
-        <section class="sr-showroom">
-            <div class="sr-copy">
-                <span>JMGQS QUALITY SYSTEMS</span>
-                <h2>Driving Quality.<br>Delivering Excellence.</h2>
-            </div>
-
-            <div class="sr-stage" id="srStage" tabindex="0" role="group" aria-label="JSW Combat views. Drag or use arrow keys to rotate.">
-                <div class="sr-floor"></div>
-                <figure class="sr-view active" data-name="Front right">
-                    <div><img src="car-front-right.png" alt="JSW Combat, front right view" draggable="false"><i style="left:72%;top:46%"></i></div>
-                </figure>
-                <figure class="sr-view" data-name="Right side">
-                    <div><img src="car-side.png" alt="JSW Combat, side view" draggable="false"><i style="left:97%;top:49%"></i></div>
-                </figure>
-                <figure class="sr-view" data-name="Front left">
-                    <div><img src="car-front-left.png" alt="JSW Combat, front left view" draggable="false"><i style="left:29%;top:46%"></i></div>
-                </figure>
-            </div>
-
-            <div class="sr-controls">
-                <span id="srName">Front right</span>
-                <div id="srDots"></div>
-                <small>Drag the car to turn it</small>
+        <section class="sr-stage" id="srStage" tabindex="0" role="group" aria-label="JSW Combat. Drag or use arrow keys to change the view.">
+            <img class="sr-photo on" id="srA" src="combat-front-green.jpg" alt="JSW Combat" draggable="false">
+            <img class="sr-photo" id="srB" alt="" draggable="false">
+            <div class="sr-light"></div>
+            <h2>Driving Quality.<br>Delivering Excellence.</h2>
+            <div class="sr-bar">
+                <div class="sr-views" id="srViews">
+                    <button type="button" data-view="front">Front</button>
+                    <button type="button" data-view="side">Side</button>
+                    <button type="button" data-view="rear">Rear</button>
+                </div>
+                <div class="sr-colours" id="srColours">
+                    <button type="button" data-colour="green" data-name="Sage Green" style="--c:#7f9274"></button>
+                    <button type="button" data-colour="grey" data-name="Light Grey" style="--c:#a9a7a2"></button>
+                    <button type="button" data-colour="white" data-name="White" style="--c:#f1f2f4"></button>
+                    <button type="button" data-colour="matte" data-name="Matte Grey" style="--c:#67686a"></button>
+                    <button type="button" data-colour="black" data-name="Black" style="--c:#161616"></button>
+                </div>
+                <span id="srName"></span>
             </div>
         </section>
 
@@ -82,11 +81,7 @@
 
             <div class="header-left">
 
-                <img class="header-brand" src="jsw-motors-logo.png" alt="JSW Motors">
-
-                <div class="header-logo">
-                    <img src="jmgqs-logo.png" alt="JMGQS logo">
-                </div>
+                <img class="header-brand" src="jsw-logo-new.png" alt="JSW Motors">
 
                 <div class="header-title">
 

@@ -47,13 +47,12 @@
 @keyframes fx-in{from{opacity:0;transform:translateY(12px)}}
 @media (max-width:800px){.fx-board{grid-template-columns:1fr}.fx-pulse{flex-wrap:wrap}}
 @media (prefers-reduced-motion:reduce){.fx-click,.fx-item,.fx-drawer,.fx-toasts div{transition:none;animation:none}}
-.fx-road{position:relative;height:84px;overflow:hidden;border-radius:10px;margin-bottom:18px;background:linear-gradient(transparent 62%,#2b3947 62%)}
-.fx-road::after{content:"";position:absolute;left:0;right:-80px;bottom:11px;height:3px;background:repeating-linear-gradient(90deg,#f5d79e 0 40px,transparent 40px 80px);animation:fx-lane .6s linear infinite}
-.fx-car{position:absolute;bottom:12px;left:0;width:150px;z-index:1;animation:fx-drive 9s linear infinite}
-.fx-car svg,.fx-car img{display:block;width:100%;height:auto;max-height:70px;object-fit:contain;object-position:bottom;animation:fx-bob .35s ease-in-out infinite alternate}
-.fx-wheel{transform-box:fill-box;transform-origin:center;animation:fx-spin .5s linear infinite}
-@keyframes fx-drive{from{left:-170px}to{left:100%}}
-@keyframes fx-lane{to{transform:translateX(-80px)}}
-@keyframes fx-bob{to{transform:translateY(-1.5px)}}
-@keyframes fx-spin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.fx-road::after,.fx-car,.fx-car svg,.fx-car img,.fx-wheel{animation:none}.fx-car{left:24px}}
+.fx-road{position:relative;height:96px;overflow:hidden;border-radius:10px;margin-bottom:18px;background:linear-gradient(transparent 66%,#2b3947 66%)}
+.fx-road::after{content:"";position:absolute;left:-80px;right:0;bottom:11px;height:3px;background:repeating-linear-gradient(90deg,#d5dde9 0 40px,transparent 40px 80px);animation:fx-lane .6s linear infinite}
+.fx-car{position:absolute;bottom:12px;left:0;width:190px;z-index:1;animation:fx-drive 10s linear infinite}
+.fx-car>img{display:block;width:100%}
+.fx-car>img.fx-wheel{position:absolute;width:17%;animation:fx-spin .6s linear infinite}
+@keyframes fx-drive{from{left:100%}to{left:-200px}}
+@keyframes fx-lane{to{transform:translateX(80px)}}
+@keyframes fx-spin{to{transform:rotate(-360deg)}}
+@media (prefers-reduced-motion:reduce){.fx-road::after,.fx-car,.fx-car>img.fx-wheel{animation:none}.fx-car{left:24px}}

@@ -226,26 +226,13 @@
 })();
 
 /* =====================================================
-   MOVING CAR
-   Uses car-side.png. A simple placeholder car is
-   shown if the photo is missing.
+   MOVING CAR (side photo with turning wheels)
 ===================================================== */
 (function () {
-    const PHOTO = "car-side.png";
-    const placeholder = `
-        <svg viewBox="0 0 200 80" aria-hidden="true">
-            <path d="M8 58 V44 Q10 36 28 34 L56 14 Q62 10 74 10 H118 Q130 10 142 22 L156 34 L182 40 Q194 43 194 52 V58 Z" fill="#f5d79e"/>
-            <path d="M48 33 L66 18 H94 V33 Z M102 18 H120 L138 33 H102 Z" fill="#163a5c"/>
-            ${[50, 154].map(x => `<g class="fx-wheel"><circle cx="${x}" cy="60" r="15" fill="#111c28" stroke="#fff" stroke-width="3"/>
-                <path d="M${x - 9} 60 H${x + 9} M${x} 51 V69" stroke="#9fb2c4" stroke-width="3"/></g>`).join("")}
-        </svg>`;
-    const road = `<div class="fx-road" aria-hidden="true"><div class="fx-car">${placeholder}</div></div>`;
-
+    const road = `<div class="fx-road" aria-hidden="true"><div class="fx-car">
+        <img src="drive-car.png" alt="">
+        <img class="fx-wheel" src="drive-wheel.png" alt="" style="left:8.67%;top:56%">
+        <img class="fx-wheel" src="drive-wheel.png" alt="" style="left:69.94%;top:55.7%">
+    </div></div>`;
     document.querySelector(".fx-pulse").insertAdjacentHTML("afterend", road);
-
-    const photo = new Image();
-    photo.onload = () => document.querySelectorAll(".fx-car").forEach(car => {
-        car.innerHTML = `<img src="${PHOTO}" alt="">`;
-    });
-    photo.src = PHOTO;
 })();

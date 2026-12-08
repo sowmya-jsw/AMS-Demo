@@ -1,59 +1,79 @@
-/* Showroom rotation, remember me and forgot password */
+/* Studio views, colours, remember me and forgot password */
 (function () {
     const stage = document.getElementById("srStage");
-    const views = [...stage.querySelectorAll(".sr-view")];
-    const dots = document.getElementById("srDots");
+    const viewButtons = [...document.querySelectorAll("#srViews button")];
+    const colourButtons = [...document.querySelectorAll("#srColours button")];
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let current = 0, timer, startX = null;
+    const views = ["front", "side", "rear"];
+    let view = "front", colour = "green", timer, startX = null, request = 0;
+    let top = document.getElementById("srA"), under = document.getElementById("srB");
 
-    views.forEach((view, i) => {
-        const dot = document.createElement("button");
-        dot.type = "button";
-        dot.setAttribute("aria-label", view.dataset.name);
-        dot.onclick = () => { show(i, i > current ? 1 : -1); play(); };
-        dots.appendChild(dot);
-    });
+    /* There is no rear photo in Sage Green */
+    const available = () => views.filter(v => !(v === "rear" && colour === "green"));
 
-    function show(index, direction) {
-        const next = (index + views.length) % views.length;
-        stage.style.setProperty("--dir", direction);
-        views.forEach((v, i) => {
-            v.classList.toggle("leaving", i === current && i !== next);
-            v.classList.toggle("active", i === next);
-            dots.children[i].classList.toggle("on", i === next);
+    function show() {
+        if (!available().includes(view)) view = "front";
+        const src = `combat-${view}-${colour}.jpg`;
+        const ticket = ++request;
+        const next = new Image();
+        next.onload = () => {
+            if (ticket !== request || top.getAttribute("src") === src) return;
+            under.src = src;
+            under.alt = "JSW Combat, " + view + " view";
+            under.classList.add("on");
+            top.classList.remove("on");
+            top.alt = "";
+            [top, under] = [under, top];
+        };
+        next.src = src;
+        viewButtons.forEach(b => {
+            b.classList.toggle("on", b.dataset.view === view);
+            b.disabled = !available().includes(b.dataset.view);
         });
-        current = next;
-        document.getElementById("srName").textContent = views[next].dataset.name;
+        colourButtons.forEach(b => {
+            const on = b.dataset.colour === colour;
+            b.classList.toggle("on", on);
+            b.setAttribute("aria-pressed", on);
+            b.setAttribute("aria-label", b.dataset.name);
+            b.title = b.dataset.name;
+            if (on) document.getElementById("srName").textContent = b.dataset.name;
+        });
+    }
+
+    function step(direction) {
+        const list = available();
+        view = list[(list.indexOf(view) + direction + list.length) % list.length];
+        show();
     }
 
     function play() {
         clearInterval(timer);
-        if (!still) timer = setInterval(() => show(current + 1, 1), 4000);
+        if (!still) timer = setInterval(() => step(1), 4500);
     }
 
+    viewButtons.forEach(b => b.onclick = () => { view = b.dataset.view; show(); play(); });
+    colourButtons.forEach(b => b.onclick = () => { colour = b.dataset.colour; show(); play(); });
+
     stage.addEventListener("pointerdown", e => {
+        if (e.target.closest(".sr-bar")) return;
         startX = e.clientX;
         stage.setPointerCapture(e.pointerId);
         clearInterval(timer);
     });
     stage.addEventListener("pointermove", e => {
-        if (startX === null) return;
-        const moved = e.clientX - startX;
-        stage.style.setProperty("--turn", Math.max(-25, Math.min(25, moved / 4)) + "deg");
-        if (Math.abs(moved) > 80) {
-            show(current + (moved < 0 ? 1 : -1), moved < 0 ? 1 : -1);
-            startX = e.clientX;
-        }
+        if (startX === null || Math.abs(e.clientX - startX) < 80) return;
+        step(e.clientX < startX ? 1 : -1);
+        startX = e.clientX;
     });
-    const release = () => { startX = null; stage.style.setProperty("--turn", "0deg"); play(); };
+    const release = () => { if (startX !== null) { startX = null; play(); } };
     stage.addEventListener("pointerup", release);
     stage.addEventListener("pointercancel", release);
     stage.addEventListener("keydown", e => {
-        if (e.key === "ArrowRight") show(current + 1, 1);
-        if (e.key === "ArrowLeft") show(current - 1, -1);
+        if (e.key === "ArrowRight") step(1);
+        if (e.key === "ArrowLeft") step(-1);
     });
 
-    show(0, 1);
+    show();
     play();
 
     /* Remember me keeps only the email, never the password */
