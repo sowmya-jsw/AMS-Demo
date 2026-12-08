@@ -227,11 +227,11 @@
 
 /* =====================================================
    MOVING CAR
-   Uses assets/car-side.png. A simple placeholder car is
+   Uses car-side.png. A simple placeholder car is
    shown if the photo is missing.
 ===================================================== */
 (function () {
-    const PHOTO = "assets/car-side.png";
+    const PHOTO = "car-side.png";
     const placeholder = `
         <svg viewBox="0 0 200 80" aria-hidden="true">
             <path d="M8 58 V44 Q10 36 28 34 L56 14 Q62 10 74 10 H118 Q130 10 142 22 L156 34 L182 40 Q194 43 194 52 V58 Z" fill="#f5d79e"/>
