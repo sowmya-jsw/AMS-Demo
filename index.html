@@ -7,119 +7,62 @@
     <title>Audit Management System</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="enhance.css">
+    <link rel="stylesheet" href="theme.css">
 </head>
 
 <body>
 
-    <div id="loginPage" class="login-page">
+    <div id="loginPage" class="login-page sr-login">
+        <img class="sr-logo" src="assets/jsw-motors-logo.png" alt="JSW Motors">
 
-        <div class="login-visual">
-
-            <div class="login-visual-overlay"></div>
-
-            <div class="login-brand">
-
-                <div class="brand-small">
-                    JMGQS QUALITY SYSTEMS
-                </div>
-
-                <h2>
-                    Driving Quality.<br>
-                    Delivering Excellence.
-                </h2>
+        <section class="sr-showroom">
+            <div class="sr-copy">
+                <span>JMGQS QUALITY SYSTEMS</span>
+                <h2>Driving Quality.<br>Delivering Excellence.</h2>
             </div>
-        </div>
 
+            <div class="sr-stage" id="srStage" tabindex="0" role="group" aria-label="JSW Combat views. Drag or use arrow keys to rotate.">
+                <div class="sr-floor"></div>
+                <figure class="sr-view active" data-name="Front right">
+                    <div><img src="assets/car-front-right.png" alt="JSW Combat, front right view" draggable="false"><i style="left:72%;top:46%"></i></div>
+                </figure>
+                <figure class="sr-view" data-name="Right side">
+                    <div><img src="assets/car-side.png" alt="JSW Combat, side view" draggable="false"><i style="left:97%;top:49%"></i></div>
+                </figure>
+                <figure class="sr-view" data-name="Front left">
+                    <div><img src="assets/car-front-left.png" alt="JSW Combat, front left view" draggable="false"><i style="left:29%;top:46%"></i></div>
+                </figure>
+            </div>
 
-        <div class="login-panel">
+            <div class="sr-controls">
+                <span id="srName">Front right</span>
+                <div id="srDots"></div>
+                <small>Drag the car to turn it</small>
+            </div>
+        </section>
 
-            <div class="login-card">
-
-                <div class="jmgqs-logo">
-                    <img src="assets/jmgqs-logo.png" alt="JMGQS logo">
-                </div>
-
-                <div class="login-title-area">
-
-                    <h1>
-                        Audit Management System
-                    </h1>
-
-                    <div class="login-title-line">
-                        <span></span>
-                        <i></i>
-                        <span></span>
-                    </div>
-
-                    <p>
-                        Sign in to continue
-                    </p>
-
-                </div>
-
+        <section class="sr-panel">
+            <div class="sr-glass">
+                <h1>Audit Management System</h1>
+                <p>Sign in to continue</p>
 
                 <form id="loginForm">
+                    <label for="username">Email</label>
+                    <input type="email" id="username" placeholder="name@company.com" autocomplete="username">
 
-                    <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password">
 
-                        <label>
-                            Username
-                            <span class="required">*</span>
-                        </label>
-
-                        <input
-                            type="text"
-                            id="username"
-                            placeholder="Enter your username"
-                        >
-
+                    <div class="sr-row">
+                        <label><input type="checkbox" id="rememberMe"> Remember me</label>
+                        <button type="button" id="forgotBtn">Forgot password?</button>
                     </div>
 
-
-                    <div class="form-group">
-
-                        <label>
-                            Password
-                            <span class="required">*</span>
-                        </label>
-
-                        <input
-                            type="password"
-                            id="password"
-                            placeholder="Enter your password"
-                        >
-
-                    </div>
-
-
-                    <button
-                        type="submit"
-                        class="primary-btn login-btn"
-                    >
-                        SIGN IN
-                    </button>
-
-
-                    <div
-                        id="loginMessage"
-                        class="login-message"
-                    ></div>
-
+                    <button type="submit" class="sr-submit">LOGIN</button>
+                    <div id="loginMessage" class="login-message" role="status"></div>
                 </form>
-                <div class="login-security">
-
-                    <span>SECURE</span>
-                    <b>|</b>
-                    <span>RELIABLE</span>
-                    <b>|</b>
-                    <span>CONFIDENTIAL</span>
-
-                </div>
-
             </div>
-
-        </div>
-
+        </section>
     </div>
 
 
@@ -138,6 +81,8 @@
         <header class="top-header">
 
             <div class="header-left">
+
+                <img class="header-brand" src="assets/jsw-motors-logo.png" alt="JSW Motors">
 
                 <div class="header-logo">
                     <img src="assets/jmgqs-logo.png" alt="JMGQS logo">
@@ -4161,6 +4106,7 @@
 
     <script src="script.js"></script>
     <script src="enhance.js"></script>
+    <script src="login.js"></script>
 
 </body>
 </html>

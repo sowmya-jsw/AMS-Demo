@@ -1,0 +1,57 @@
+/* Navy, silver and black theme */
+.sr-login{position:relative;display:grid;grid-template-columns:1.45fr 1fr;height:100vh;min-height:620px;overflow:hidden;color:#e8edf4;background:radial-gradient(ellipse at 30% 55%,#1b3761 0,#0b1730 42%,#04070d 100%)}
+.sr-login::before{content:"";position:absolute;inset:-50%;background:linear-gradient(105deg,transparent 42%,rgba(200,215,235,.07) 50%,transparent 58%);animation:sr-sweep 9s ease-in-out infinite;pointer-events:none}
+.sr-logo{position:absolute;top:30px;left:50%;transform:translateX(-50%);width:min(280px,60%);z-index:3}
+.sr-showroom{position:relative;display:flex;flex-direction:column;justify-content:center;padding:90px 40px 30px;min-width:0}
+.sr-copy span{font-size:12px;letter-spacing:3px;color:#9fb1c9}
+.sr-copy h2{font-size:34px;line-height:1.2;margin-top:10px;background:linear-gradient(180deg,#fff,#aab7c9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sr-stage{--turn:0deg;--dir:1;position:relative;height:min(46vh,430px);margin:20px 0;perspective:1200px;cursor:grab;touch-action:pan-y;user-select:none}
+.sr-stage:active{cursor:grabbing}
+.sr-floor{position:absolute;left:4%;right:4%;bottom:0;height:90px;border-radius:50%;border:1px solid rgba(190,210,240,.35);background:radial-gradient(ellipse,rgba(120,160,220,.28),transparent 68%);box-shadow:0 0 40px rgba(80,130,220,.25)}
+.sr-view{position:absolute;inset:0 0 40px;display:flex;align-items:flex-end;justify-content:center;opacity:0;transform:rotateY(calc(var(--dir) * -55deg)) scale(.9);transition:opacity .7s,transform .9s}
+.sr-view.leaving{transform:rotateY(calc(var(--dir) * 55deg)) scale(.9)}
+.sr-view.active{opacity:1;transform:rotateY(var(--turn))}
+.sr-view>div{position:relative;max-width:96%;animation:sr-orbit 8s ease-in-out infinite alternate}
+.sr-view img{display:block;max-width:100%;max-height:calc(min(46vh,430px) - 50px);filter:drop-shadow(0 22px 14px rgba(0,0,0,.7));-webkit-box-reflect:below -6px linear-gradient(transparent 72%,rgba(255,255,255,.2))}
+.sr-view i{position:absolute;width:70px;height:36px;margin:-18px 0 0 -35px;border-radius:50%;background:radial-gradient(ellipse,rgba(220,240,255,.95),rgba(130,190,255,.35) 35%,transparent 70%);mix-blend-mode:screen;animation:sr-glow 2.4s ease-in-out infinite;pointer-events:none}
+.sr-controls{display:flex;align-items:center;justify-content:center;gap:18px;font-size:13px;color:#9fb1c9;flex-wrap:wrap}
+#srName{min-width:90px;color:#fff;font-weight:600}
+#srDots{display:flex;gap:8px}
+#srDots button{width:26px;height:6px;border:0;border-radius:3px;background:#3a4a66}
+#srDots button.on{background:#d5dde9}
+.sr-panel{position:relative;display:flex;align-items:center;justify-content:center;padding:90px 40px 30px}
+.sr-glass{width:100%;max-width:400px;padding:36px 32px;border-radius:20px;border:1px solid rgba(220,232,250,.18);background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.03));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 30px 60px rgba(0,0,0,.5);animation:sr-in .8s ease-out}
+.sr-glass h1{font-size:24px;color:#fff}
+.sr-glass p{margin:6px 0 22px;color:#9fb1c9;font-size:14px}
+.sr-glass label{display:block;font-size:13px;margin-bottom:7px;color:#cbd6e6}
+.sr-glass input[type=email],.sr-glass input[type=password]{width:100%;padding:13px 14px;margin-bottom:16px;border-radius:9px;border:1px solid rgba(200,215,240,.22);background:rgba(3,8,18,.55);color:#fff;font-size:14px;transition:border-color .2s,box-shadow .2s}
+.sr-glass input:focus{outline:0;border-color:#b9c9e2;box-shadow:0 0 0 3px rgba(150,180,230,.2)}
+.sr-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+.sr-row label{display:flex;align-items:center;gap:7px;margin:0}
+.sr-row button{border:0;background:none;color:#b9d0f5;font-size:13px}
+.sr-submit{width:100%;padding:14px;border:0;border-radius:9px;font-weight:700;letter-spacing:2px;color:#0a1426;background:linear-gradient(110deg,#aeb9c8,#fff 45%,#aeb9c8);background-size:220% 100%;transition:background-position .5s,transform .15s}
+.sr-submit:hover{background-position:100% 0;transform:translateY(-2px)}
+.sr-glass .login-message{margin-top:12px;font-size:13px;color:#ffd9a0;text-align:center}
+@keyframes sr-sweep{0%,100%{transform:translateX(-22%)}50%{transform:translateX(22%)}}
+@keyframes sr-orbit{from{transform:rotateY(-7deg) scale(.98)}to{transform:rotateY(7deg) scale(1.02)}}
+@keyframes sr-glow{50%{opacity:.45}}
+@keyframes sr-in{from{opacity:0;transform:translateY(24px)}}
+@media (max-width:900px){.sr-login{grid-template-columns:1fr;height:auto;min-height:100vh}.sr-showroom{padding:90px 16px 0}.sr-copy{text-align:center}.sr-copy h2{font-size:24px}.sr-stage{height:260px}.sr-view img{max-height:200px}.sr-panel{padding:24px 16px 40px}}
+@media (prefers-reduced-motion:reduce){.sr-login::before,.sr-view>div,.sr-view i,.sr-glass{animation:none}.sr-view{transition:none}}
+
+/* Same theme inside the app */
+.app-page{background:linear-gradient(160deg,#eef1f5,#dde3eb)}
+.app-page .top-header{background:linear-gradient(90deg,#04070d,#0e1f3d);border-bottom:1px solid #3a4a66}
+.header-brand{height:30px;margin-right:18px}
+.app-page .header-left{display:flex;align-items:center}
+.app-page .header-title{border-left-color:#3a4a66}
+.app-page .header-title strong{color:#fff}
+.app-page .header-title span{color:#9fb1c9}
+.app-page .sidebar{background:linear-gradient(180deg,#0e1f3d,#05080f)}
+.app-page .sidebar-item.active,.app-page .sidebar-link.active{background:linear-gradient(90deg,#27446f,#162b4e);box-shadow:inset 3px 0 0 #d5dde9}
+.app-page .sidebar-item.active .sidebar-icon,.app-page .sidebar-link.active .sidebar-icon{color:#fff}
+.app-page .primary-btn{background:linear-gradient(135deg,#1c3a66,#0a1426)}
+.app-page #dashboardPage .page-heading::before{color:#5b6b83}
+.app-page .fx-pulse{background:linear-gradient(120deg,#04070d,#1b3761)}
+.app-page .fx-ring{background:radial-gradient(closest-side,#0b1730 76%,transparent 78%),conic-gradient(#d5dde9 calc(var(--p)*1%),rgba(255,255,255,.18) 0)}
+@media (max-width:800px){.header-brand,.app-page .header-title{display:none}}
