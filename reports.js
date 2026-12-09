@@ -34,7 +34,7 @@
         ${A.filterBar()}
         <div class="grid g2">
             <div class="card rise"><h3>Closure by audit type</h3><p class="cap">Closed vs total findings</p>${closure.map(c => `<div class="hbar" data-href="${q({ type: c.t })}" data-tip="${A.typeName(c.t)}: ${c.c} of ${c.n} closed"><span>${A.typeName(c.t)}</span><div class="stack"><i style="background:var(--grn)" data-w="${c.n ? c.c / c.n * 100 : 0}%"></i></div><em>${c.n ? Math.round(c.c / c.n * 100) : 0}%</em></div>`).join("")}</div>
-            <div class="card rise"><h3>On-time vs delayed closure</h3><p class="cap">Completion date against target date</p>${A.donut([{ l: "On time", v: onTime, c: "#27c995" }, { l: "Delayed", v: delayed, c: "#e5383b" }], closed.length, "closed")}<div class="key" style="justify-content:center"><span><i style="background:var(--grn)"></i>On time ${onTime}</span><span><i style="background:var(--red)"></i>Delayed ${delayed}</span></div></div>
+            <div class="card rise"><h3>On-time vs delayed closure</h3><p class="cap">Completion date against target date</p>${A.donut([{ l: "On time", v: onTime, c: "#1f9d6b" }, { l: "Delayed", v: delayed, c: "#d6393c" }], closed.length, "closed")}<div class="key" style="justify-content:center"><span><i style="background:var(--grn)"></i>On time ${onTime}</span><span><i style="background:var(--red)"></i>Delayed ${delayed}</span></div></div>
             <div class="card rise"><h3>Overdue findings by department</h3><p class="cap">Click a bar to open the list</p>${bars(overByDept, "var(--red)")}</div>
             <div class="card rise"><h3>Overdue ageing</h3><p class="cap">Days past target date</p>${bars(ageing, "var(--red)")}</div>
         </div>

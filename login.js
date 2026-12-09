@@ -108,8 +108,18 @@
         }
         if (remember.checked) localStorage.setItem("rememberedEmail", email.value.trim());
         else localStorage.removeItem("rememberedEmail");
+        const A = window.AMS, need = [];
+        if (!A) need.push("core.js");
+        else {
+            if (!A.seed) need.push("data.js");
+            ["dashboard", "findings", "create", "review", "reports"].forEach((v, i) => { if (!A.views[v]) need.push(["dashboard.js", "findings.js", "wizard.js", "review.js", "reports.js"][i]); });
+        }
+        if (need.length) {
+            msg.textContent = "Cannot sign in: these files are missing or outdated on the site: " + need.join(", ") + ". Upload them and refresh with Ctrl+F5.";
+            return;
+        }
         clearInterval(timer);
-        window.AMS.signIn(role);
+        try { A.signIn(role); } catch (err) { msg.textContent = "Sign in failed: " + err.message; }
     });
     document.addEventListener("ams:signout", () => { restore(); play(); });
     document.getElementById("forgotBtn").addEventListener("click", () => {

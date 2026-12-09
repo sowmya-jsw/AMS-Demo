@@ -167,7 +167,7 @@
         });
         function arcs2(x) { return x; }
         return `<svg viewBox="0 0 180 180" class="donut" role="img" aria-label="${A.esc(centerLabel)} distribution">
-            <circle cx="90" cy="90" r="${R}" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="22"/>
+            <circle cx="90" cy="90" r="${R}" fill="none" stroke="#e6ebf3" stroke-width="22"/>
             ${arcs.join("")}
             <text x="90" y="88" text-anchor="middle" class="dn">${total}</text>
             <text x="90" y="108" text-anchor="middle" class="dl">${A.esc(centerLabel)}</text></svg>`;

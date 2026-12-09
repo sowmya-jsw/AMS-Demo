@@ -64,7 +64,7 @@
         const nice = Math.ceil(max / 4) * 4;
         const x = i => L + (i * (W - L - R)) / (months.length - 1);
         const y = v => T + (H - T - B) * (1 - v / nice);
-        const series = [["raised", "#5b9bff"], ["closed", "#27c995"], ["backlog", "#f5a524"]];
+        const series = [["raised", "#2f6fd6"], ["closed", "#1f9d6b"], ["backlog", "#e0900f"]];
         const grid = [0, 1, 2, 3, 4].map(i => { const v = (nice / 4) * i; return `<line class="gl" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 6}" y="${y(v) + 3}" text-anchor="end">${v}</text>`; }).join("");
         const lines = series.map(([k, c]) => `<polyline class="ln draw" pathLength="1" points="${months.map((m, i) => x(i) + "," + y(m[k])).join(" ")}" stroke="${c}"/>${months.map((m, i) => `<circle cx="${x(i)}" cy="${y(m[k])}" r="3" fill="${c}"/>`).join("")}`).join("");
         const labels = months.map((m, i) => `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${m.label}</text>`).join("");
@@ -103,14 +103,14 @@
         const rate = list.length ? Math.round((closed / list.length) * 100) : 0;
 
         const kpis = [
-            ["Total Audits", total, "", "#cfd8e6", link({}), "across " + list.length + " findings"],
-            ["Open Findings", open, "", "#5b9bff", link({ status: "Open" }), "waiting for a response"],
-            ["Under Auditor Review", rev, "", "#a58bff", link({ status: "Under Auditor Review" }), isAud ? "waiting for you" : "with the auditor"],
-            ["Pending Actions", pend, "", "#f5a524", link({ flag: "pending" }), "open + returned"],
-            ["Due Soon", soon, "", "#f5a524", link({ flag: "duesoon" }), "within 7 days"],
-            ["Overdue", over, "", "#e5383b", link({ flag: "overdue" }), "past target date"],
-            ["Closed Findings", closed, "", "#27c995", link({ status: "Closed" }), "signed off by auditor"],
-            ["Closure Rate", rate, "%", "#27c995", link({ status: "Closed" }), closed + " of " + list.length]
+            ["Total Audits", total, "", "#5b6b82", link({}), "across " + list.length + " findings"],
+            ["Open Findings", open, "", "#2f6fd6", link({ status: "Open" }), "waiting for a response"],
+            ["Under Auditor Review", rev, "", "#7a5cd1", link({ status: "Under Auditor Review" }), isAud ? "waiting for you" : "with the auditor"],
+            ["Pending Actions", pend, "", "#e0900f", link({ flag: "pending" }), "open + returned"],
+            ["Due Soon", soon, "", "#e0900f", link({ flag: "duesoon" }), "within 7 days"],
+            ["Overdue", over, "", "#d6393c", link({ flag: "overdue" }), "past target date"],
+            ["Closed Findings", closed, "", "#1f9d6b", link({ status: "Closed" }), "signed off by auditor"],
+            ["Closure Rate", rate, "%", "#1f9d6b", link({ status: "Closed" }), closed + " of " + list.length]
         ];
 
         const types = ["IMS", "Process", "Product"].map(t => {
@@ -118,7 +118,7 @@
             return { t, n: l.length, c, o: l.filter(A.isPending).length, od: l.filter(A.isOverdue).length, r: l.length ? Math.round((c / l.length) * 100) : 0 };
         });
 
-        const segs = [["Open", "#5b9bff"], ["Under Auditor Review", "#a58bff"], ["Returned", "#f5a524"], ["Closed", "#27c995"]].map(([l, c]) => ({ l, c, v: list.filter(f => f.status === l).length, href: link({ status: l }) }));
+        const segs = [["Open", "#2f6fd6"], ["Under Auditor Review", "#7a5cd1"], ["Returned", "#e0900f"], ["Closed", "#1f9d6b"]].map(([l, c]) => ({ l, c, v: list.filter(f => f.status === l).length, href: link({ status: l }) }));
 
         const attention = list.filter(f => A.isPending(f)).sort((a, b) => A.dueIn(a) - A.dueIn(b)).slice(0, 7);
         const review = list.filter(f => f.status === "Under Auditor Review").sort((a, b) => a.response.submittedAt - b.response.submittedAt);
@@ -176,7 +176,7 @@
                 ${depts.length ? depts.map(d => `<div class="hbar" data-href="${link({ dept: d.d })}" data-tip="${esc(d.d)}: ${d.c} closed · ${d.ip} in progress · ${d.od} overdue"><span>${esc(d.d)}</span><div class="stack"><i style="background:var(--grn)" data-w="${d.c / mx * 100}%"></i><i style="background:var(--blu)" data-w="${d.ip / mx * 100}%"></i><i style="background:var(--red)" data-w="${d.od / mx * 100}%"></i></div><em>${d.n}</em></div>`).join("") : '<div class="empty-sm">No data</div>'}
                 <div class="key"><span><i style="background:var(--grn)"></i>Closed</span><span><i style="background:var(--blu)"></i>In progress</span><span><i style="background:var(--red)"></i>Overdue</span></div></div>
             <div class="card rise"><h3>Findings trend</h3><p class="cap">Last 6 months</p>${lineChart(trend(A.applyFilters(base, true)))}
-                <div class="key"><span><i style="background:#5b9bff"></i>Raised</span><span><i style="background:#27c995"></i>Closed</span><span><i style="background:#f5a524"></i>Open backlog</span></div></div>
+                <div class="key"><span><i style="background:#2f6fd6"></i>Raised</span><span><i style="background:#1f9d6b"></i>Closed</span><span><i style="background:#e0900f"></i>Open backlog</span></div></div>
             <div class="card rise"><h3>Recent activity</h3><p class="cap">Latest events across audits</p>
                 <ul class="feed">${events.map(h => `<li><span class="dot ${h.kind}">${icon[h.kind] || "•"}</span><div><b>${esc(h.a)}</b><small>${esc(h.who)} · ${A.ago(h.at)}</small> <a href="#/finding/${h.fid}">${esc(h.fid)}</a></div></li>`).join("") || '<li class="empty-sm">No activity</li>'}</ul></div>
         </div>`;
