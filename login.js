@@ -48,7 +48,7 @@
 
     function play() {
         clearInterval(timer);
-        if (!still) timer = setInterval(() => step(1), 4500);
+        if (!still) timer = setInterval(() => { if (!document.getElementById("loginPage").classList.contains("hidden")) step(1); }, 4500);
     }
 
     viewButtons.forEach(b => b.onclick = () => { view = b.dataset.view; show(); play(); });
@@ -76,27 +76,43 @@
     show();
     play();
 
-    /* Remember me keeps only the email, never the password */
+    /* Role, remember me, forgot password and sign in */
     const email = document.getElementById("username");
+    const pass = document.getElementById("password");
     const remember = document.getElementById("rememberMe");
+    const msg = document.getElementById("loginMessage");
+    const roleBtns = [...document.querySelectorAll("#srRoles button")];
+    const users = { Auditor: "rajiv.sharma@example.com", Auditee: "s.patil@example.com" };
+    let role = "Auditor";
+    const pick = r => {
+        role = r;
+        roleBtns.forEach(b => b.classList.toggle("on", b.dataset.role === r));
+        email.value = users[r];
+        msg.textContent = "";
+    };
+    roleBtns.forEach(b => b.onclick = () => pick(b.dataset.role));
     const restore = () => {
         const saved = localStorage.getItem("rememberedEmail") || "";
-        email.value = saved;
+        const match = Object.keys(users).find(k => users[k] === saved);
+        pick(match || "Auditor");
         remember.checked = !!saved;
+        pass.value = "";
     };
     restore();
 
-    document.getElementById("loginForm").addEventListener("submit", () => {
-        if (document.getElementById("appPage").classList.contains("hidden")) return;
-        const value = email.value.trim();
-        if (remember.checked) localStorage.setItem("rememberedEmail", value);
+    document.getElementById("loginForm").addEventListener("submit", e => {
+        e.preventDefault();
+        if (!email.value.trim() || !pass.value) {
+            msg.textContent = "Please enter your email and password.";
+            return;
+        }
+        if (remember.checked) localStorage.setItem("rememberedEmail", email.value.trim());
         else localStorage.removeItem("rememberedEmail");
-        document.getElementById("loggedUser").textContent = value.split("@")[0];
         clearInterval(timer);
+        window.AMS.signIn(role);
     });
-    document.getElementById("logoutBtn").addEventListener("click", () => { restore(); play(); });
+    document.addEventListener("ams:signout", () => { restore(); play(); });
     document.getElementById("forgotBtn").addEventListener("click", () => {
-        document.getElementById("loginMessage").textContent =
-            "Password reset is not available in this demo. Please contact your QMS admin.";
+        msg.textContent = "Password reset is not available in this demo. Please contact your QMS admin.";
     });
 })();
