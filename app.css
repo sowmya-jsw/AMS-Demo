@@ -368,3 +368,12 @@ dl.kv dt{color:var(--mu2);font-size:12px}dl.kv dd{margin:0}
 .hero h2{font-size:14px}
 h2.sec,.nav-cap,.brand small{font-size:10px}
 th{font-size:10px}
+/* New fonts - applies to all pages */
+html,body,button,input,select,textarea{font-family:"Inter","Segoe UI",Arial,sans-serif !important}
+h1,.kpi b,.tcard b,.sr-stage h2{font-family:"Syncopate","Inter",Arial,sans-serif !important}
+h1{font-size:17px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.sr-stage h2{font-size:21px;text-transform:uppercase}
+.sr-glass h1{font-size:15px}
+.kpi b{font-size:24px;font-weight:700}
+.tcard b{font-size:21px;font-weight:700}
+.fd-head h1{font-family:Consolas,"Courier New",monospace !important;font-size:22px;text-transform:none;letter-spacing:0;font-weight:600}
